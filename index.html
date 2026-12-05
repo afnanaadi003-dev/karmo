@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Karmo — Creative Ads, Production &amp; Talent Showcase</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ==========================================================================
+       1. THEME SYSTEM (3-OPTION STUDIO SWITCHER: CINEMATIC DARK, ROYAL MAROON, STUDIO LIGHT)
+       ========================================================================== */
+    :root,
+    [data-theme="dark"] {
+      --bg-primary: #0b0d12;
+      --bg-secondary: #131722;
+      --bg-card: #181d2a;
+      --bg-elevated: #212738;
+      --border-color: rgba(255, 255, 255, 0.09);
+      --text-primary: #f5f7fa;
+      --text-secondary: #9aa3b2;
+      --text-muted: #646e82;
+      --accent-primary: #f59e0b;
+      --accent-secondary: #fbbf24;
+      --accent-glow: rgba(245, 158, 11, 0.22);
+      --accent-contrast: #0b0d12;
+      --badge-bg: rgba(245, 158, 11, 0.14);
+      --heart-color: #f43f5e;
+      --like-color: #38bdf8;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="maroon"] {
+      --bg-primary: #1a060b;
+      --bg-secondary: #280a12;
+      --bg-card: #330d17;
+      --bg-elevated: #451220;
+      --border-color: rgba(245, 197, 66, 0.18);
+      --text-primary: #fff8f0;
+      --text-secondary: #e2c2c9;
+      --text-muted: #a67c86;
+      --accent-primary: #eab308;
+      --accent-secondary: #fde047;
+      --accent-glow: rgba(234, 179, 8, 0.28);
+      --accent-contrast: #1a060b;
+      --badge-bg: rgba(234, 179, 8, 0.18);
+      --heart-color: #fb7185;
+      --like-color: #fcd34d;
+      --shadow-card: 0 14px 36px rgba(15, 2, 6, 0.6);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f3f5f9;
+      --bg-secondary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-elevated: #eef1f7;
+      --border-color: rgba(15, 23, 42, 0.09);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent-primary: #4f46e5;
+      --accent-secondary: #6366f1;
+      --accent-glow: rgba(79, 70, 229, 0.16);
+      --accent-contrast: #ffffff;
+      --badge-bg: rgba(79, 70, 229, 0.1);
+      --heart-color: #e11d48;
+      --like-color: #2563eb;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Theme Utility Classes */
+    .surface-primary { background-color: var(--bg-primary); }
+    .surface-secondary { background-color: var(--bg-secondary); }
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+    }
+    .surface-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+    }
+    .border-theme { border-color: var(--border-color); }
+    .text-theme-primary { color: var(--text-primary); }
+    .text-theme-secondary { color: var(--text-secondary); }
+    .text-theme-muted { color: var(--text-muted); }
+    .accent-bg {
+      background-color: var(--accent-primary);
+      color: var(--accent-contrast);
+    }
+    .accent-bg:hover {
+      background-color: var(--accent-secondary);
+    }
+    .accent-text { color: var(--accent-primary); }
+    .accent-badge {
+      background-color: var(--badge-bg);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-glow);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-elevated);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-primary);
+    }
+
+    /* Hero Slider Smooth Transitions & Ken Burns Effect */
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.85s ease-in-out, visibility 0.85s ease-in-out;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 2;
+    }
+    .hero-slide.active img {
+      animation: kenBurns 6s ease-out forwards;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+
+    /* Heart & Like Micro-animations */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.4); }
+      75% { transform: scale(0.9); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: heartPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* 5-Star Rating Hover Interaction */
+    .star-btn {
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .star-btn:hover {
+      transform: scale(1.22);
+    }
+
+    /* Hide scrollbar for horizontal category pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ========================================================================
+       TOP STICKY NAVIGATION BAR & 3-OPTION THEME SWITCHER
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 surface-secondary/95 backdrop-blur-md border-b border-theme">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-3">
+      
+      <!-- Brand Logo + Live Catalog Counter -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button onclick="switchMainView('feed')" class="flex items-center gap-2.5 text-left group">
+          <div class="w-10 h-10 rounded-xl accent-bg flex items-center justify-center font-extrabold text-xl shadow-lg group-hover:scale-105 transition">
+            <i class="fa-solid fa-clapperboard"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-xl tracking-tight">JAADU</span>
+              <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded accent-badge">Studio</span>
+            </div>
+            <p class="text-[11px] text-theme-secondary hidden sm:block" id="headerCatalogStats">
+              350 Images • 350 Videos • 200 Video Ads
+            </p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Global Search Bar -->
+      <div class="flex-1 max-w-md hidden md:block">
+        <div class="relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-theme-muted text-sm"></i>
+          <input
+            id="globalSearchInput"
+            type="text"
+            placeholder="Search directors, actors, luxury bags, laptops, video ads..."
+            class="w-full pl-10 pr-9 py-2 rounded-full text-sm surface-elevated text-theme-primary placeholder:text-theme-muted focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] transition"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-theme-muted hover:text-theme-primary text-xs">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Actions: 3-Option Theme Toggle, Create Post, Cart, User Account -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        
+        <!-- 3-OPTION THEME SWITCHER -->
+        <div class="flex items-center p-1 rounded-full surface-elevated border border-theme" role="group" aria-label="Theme Switcher">
+          <button
+            onclick="setTheme('dark')"
+            data-theme-btn="dark"
+            title="Cinematic Dark Theme"
+            class="theme-btn px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 transition"
+          >
+            <i class="fa-solid fa-moon"></i>
+            <span class="hidden xl:inline">Dark</span>
+          </button>
+          <button
+            onclick="setTheme('maroon')"
+            data-theme-btn="maroon"
+            title="Royal Maroon & Gold Theme"
+            class="theme-btn px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 transition"
+          >
+            <i class="fa-solid fa-crown"></i>
+            <span class="hidden xl:inline">Royal</span>
+          </button>
+          <button
+            onclick="setTheme('light')"
+            data-theme-btn="light"
+            title="Studio Light Theme"
+            class="theme-btn px-2.5 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5 transition"
+          >
+            <i class="fa-solid fa-sun"></i>
+            <span class="hidden xl:inline">Light</span>
+          </button>
+        </div>
+
+        <!-- Upload / Create Post CTA -->
+        <button
+          onclick="openCreatePostModal()"
+          class="accent-bg px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-2 shadow-md transition cursor-pointer"
+        >
+          <i class="fa-solid fa-plus"></i>
+          <span class="hidden sm:inline">Upload Ad</span>
+        </button>
+
+        <!-- Production Cart Button -->
+        <button
+          onclick="toggleCartDrawer()"
+          class="relative p-2.5 rounded-full surface-elevated hover:border-[var(--accent-primary)] transition"
+          title="Production Cart & Booking Reel"
+        >
+          <i class="fa-solid fa-bag-shopping text-sm"></i>
+          <span id="cartBadgeCount" class="absolute -top-1 -right-1 w-5 h-5 rounded-full accent-bg text-[10px] font-extrabold flex items-center justify-center">
+            2
+          </span>
+        </button>
+
+        <!-- Account / Profile Trigger -->
+        <button
+          onclick="openAccountModal()"
+          id="headerProfileBtn"
+          class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full surface-elevated hover:border-[var(--accent-primary)] transition"
+        >
+          <img
+            id="headerUserAvatar"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80"
+            alt="User Avatar"
+            class="w-7 h-7 rounded-full object-cover border border-[var(--accent-primary)]"
+          />
+          <div class="hidden lg:block text-left leading-tight">
+            <div id="headerUserName" class="text-xs font-bold truncate max-w-[100px]">Aarav Kapoor</div>
+            <div id="headerUserRole" class="text-[10px] accent-text font-semibold">Director</div>
+          </div>
+          <i class="fa-solid fa-chevron-down text-[10px] text-theme-muted"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Bar -->
+    <div class="px-3 pb-2.5 md:hidden">
+      <div class="relative">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-theme-muted text-xs"></i>
+        <input
+          id="mobileSearchInput"
+          type="text"
+          placeholder="Search 900 ads, videos, models, brands..."
+          class="w-full pl-9 pr-4 py-1.5 rounded-full text-xs surface-elevated text-theme-primary placeholder:text-theme-muted focus:outline-none"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN 3-COLUMN STUDIO WORKSPACE
+       ======================================================================== -->
+  <div class="max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1">
+
+    <!-- ======================================================================
+         LEFT SIDEBAR: NAVIGATION, PROFILE SNAPSHOT & CATALOG BREAKDOWN
+         ====================================================================== -->
+    <aside class="hidden lg:flex lg:col-span-3 flex-col gap-5 sticky top-20 h-[calc(100vh-6rem)] overflow-y-auto pr-1">
+      
+      <!-- Current User Profile Card -->
+      <div class="surface-card rounded-2xl overflow-hidden">
+        <div class="h-20 bg-gradient-to-r from-amber-600 via-rose-800 to-indigo-900 relative">
+          <span id="sidebarRolePill" class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-black/60 text-amber-300 backdrop-blur-sm border border-amber-400/30">
+            Director
+          </span>
+        </div>
+        <div class="px-4 pb-4 -mt-8 relative">
+          <img
+            id="sidebarUserAvatar"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80"
+            alt="Profile"
+            class="w-16 h-16 rounded-2xl object-cover border-2 border-[var(--bg-card)] shadow-md"
+          />
+          <div class="mt-2 flex items-start justify-between">
+            <div>
+              <h2 id="sidebarUserName" class="font-bold text-base leading-snug">Aarav Kapoor</h2>
+              <p id="sidebarUserHandle" class="text-xs text-theme-secondary">@aarav.films • Mumbai</p>
+            </div>
+            <button onclick="openAccountModal()" class="text-xs accent-text hover:underline font-semibold">
+              Switch / Edit
+            </button>
+          </div>
+          <p id="sidebarUserBio" class="text-xs text-theme-secondary mt-2 line-clamp-2">
+            Commercial Film Director &amp; Visual Storyteller. Luxury Fashion, Tech &amp; Couture Campaigns.
+          </p>
+
+          <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-theme text-center">
+            <div>
+              <div id="sidebarPostCount" class="font-bold text-sm">14</div>
+              <div class="text-[10px] text-theme-muted uppercase">Uploads</div>
+            </div>
+            <div>
+              <div id="sidebarFollowersCount" class="font-bold text-sm">28.4K</div>
+              <div class="text-[10px] text-theme-muted uppercase">Followers</div>
+            </div>
+            <div>
+              <div id="sidebarRatingAvg" class="font-bold text-sm accent-text">4.9 ★</div>
+              <div class="text-[10px] text-theme-muted uppercase">Rating</div>
+            </div>
+          </div>
+
+          <div class="mt-3 grid grid-cols-2 gap-2">
+            <button onclick="switchMainView('profile')" class="py-2 px-3 rounded-xl surface-elevated text-xs font-semibold hover:border-[var(--accent-primary)] transition">
+              <i class="fa-solid fa-user mr-1"></i> Timeline
+            </button>
+            <button onclick="openCreatePostModal('Cart Update')" class="py-2 px-3 rounded-xl accent-badge text-xs font-semibold hover:opacity-90 transition">
+              <i class="fa-solid fa-cart-plus mr-1"></i> Post Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Studio Navigation -->
+      <nav class="surface-card rounded-2xl p-2.5 flex flex-col gap-1">
+        <button onclick="switchMainView('feed')" id="nav-feed" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold accent-bg transition">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-fire-flame-curved w-4"></i> Newsfeed &amp; Ads</span>
+          <span class="text-[11px] font-bold opacity-85" id="navTotalBadge">900</span>
+        </button>
+        <button onclick="switchMainView('profile')" id="nav-profile" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-theme-secondary hover:bg-[var(--bg-elevated)] transition">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-id-card w-4"></i> My Profile &amp; Timeline</span>
+          <span class="text-[11px] text-theme-muted" id="navMyUploadsBadge">14</span>
+        </button>
+        <button onclick="filterByCategory('Video Ad')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-theme-secondary hover:bg-[var(--bg-elevated)] transition">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-film w-4 text-amber-400"></i> Commercial Video Ads</span>
+          <span class="text-[11px] text-theme-muted" id="navVideoAdsCount">200</span>
+        </button>
+        <button onclick="filterByCategory('Video')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-theme-secondary hover:bg-[var(--bg-elevated)] transition">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-video w-4 text-sky-400"></i> Production Videos</span>
+          <span class="text-[11px] text-theme-muted" id="navVideosCount">350</span>
+        </button>
+        <button onclick="filterByCategory('Image Ad')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-theme-secondary hover:bg-[var(--bg-elevated)] transition">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-camera-retro w-4 text-emerald-400"></i> Image Ads &amp; Stills</span>
+          <span class="text-[11px] text-theme-muted" id="navImagesCount">350</span>
+        </button>
+        <button onclick="filterByCategory('Teaser Look')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-theme-secondary hover:bg-[var(--bg-elevated)] transition">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-wand-magic-sparkles w-4 text-pink-400"></i> Teaser Looks</span>
+          <span class="text-[11px] text-theme-muted">Hot</span>
+        </button>
+        <button onclick="filterByCategory('Industry Announcement')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-medium text-theme-secondary hover:bg-[var(--bg-elevated)] transition">
+          <span class="flex items-center gap-3"><i class="fa-solid fa-bullhorn w-4 text-purple-400"></i> Industry News</span>
+          <span class="text-[11px] text-theme-muted">Live</span>
+        </button>
+      </nav>
+
+      <!-- Live Media Repository Metrics -->
+      <div class="surface-card rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-theme-secondary">Live Studio Catalog</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        </div>
+        <div class="space-y-2.5 text-xs">
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-theme-secondary">Image Ads &amp; Lookbooks</span>
+              <span class="font-bold" id="statImagesCount">350</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full surface-elevated overflow-hidden">
+              <div class="h-full bg-emerald-400 rounded-full" style="width: 39%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-theme-secondary">Production Reels &amp; Videos</span>
+              <span class="font-bold" id="statVideosCount">350</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full surface-elevated overflow-hidden">
+              <div class="h-full bg-sky-400 rounded-full" style="width: 39%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-theme-secondary">Commercial Video Ads</span>
+              <span class="font-bold" id="statVideoAdsCount">200</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full surface-elevated overflow-hidden">
+              <div class="h-full bg-amber-400 rounded-full" style="width: 22%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ======================================================================
+         CENTER MAIN COLUMN: HERO SLIDER + CATEGORY BAR + FEED / PROFILE VIEW
+         ====================================================================== -->
+    <main class="lg:col-span-6 flex flex-col gap-5 min-w-0">
+
+      <!-- ====================================================================
+           1. AUTO-ADVANCING HERO COVER SLIDER (5-SECOND INTERVAL)
+           ==================================================================== -->
+      <section
+        id="heroSliderSection"
+        class="relative w-full aspect-[16/10] sm:aspect-[16/9] rounded-3xl overflow-hidden surface-card group select-none"
+        onmouseenter="pauseHeroSlider()"
+        onmouseleave="resumeHeroSlider()"
+      >
+        <!-- Slides Container -->
+        <div id="heroSlidesContainer" class="w-full h-full relative"></div>
+
+        <!-- Top Overlay Pill -->
+        <div class="absolute top-3.5 left-3.5 z-10 flex items-center gap-2">
+          <span class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-black/65 text-amber-300 backdrop-blur-md border border-amber-400/30 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            Featured Couture &amp; Brand Campaigns
+          </span>
+        </div>
+
+        <!-- Autoplay Timer Indicator -->
+        <div class="absolute top-3.5 right-3.5 z-10 px-2.5 py-1 rounded-full bg-black/60 text-white/80 text-[10px] font-semibold backdrop-blur-md">
+          <i class="fa-solid fa-clock mr-1 text-amber-400"></i> 5s Auto-Slide
+        </div>
+
+        <!-- Prev / Next Navigation Arrows -->
+        <button
+          onclick="prevHeroSlide()"
+          aria-label="Previous Campaign"
+          class="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md transition opacity-80 sm:opacity-0 group-hover:opacity-100"
+        >
+          <i class="fa-solid fa-chevron-left text-xs"></i>
+        </button>
+        <button
+          onclick="nextHeroSlide()"
+          aria-label="Next Campaign"
+          class="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center backdrop-blur-md transition opacity-80 sm:opacity-0 group-hover:opacity-100"
+        >
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+
+        <!-- Bottom Dot Indicators + Animated Progress Bar -->
+        <div class="absolute bottom-3 right-4 z-10 flex items-center gap-1.5" id="heroDotsContainer"></div>
+        <div class="absolute bottom-0 left-0 right-0 h-1 bg-white/20 z-10">
+          <div id="heroProgressBar" class="h-full bg-amber-400 transition-all duration-100" style="width: 0%"></div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           2. QUICK COMPOSER BAR (POST IMAGE, VIDEO AD, TEASER, CART UPDATE)
+           ==================================================================== -->
+      <section class="surface-card rounded-2xl p-3.5 sm:p-4">
+        <div class="flex items-center gap-3">
+          <img
+            id="composerUserAvatar"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80"
+            alt="User"
+            class="w-10 h-10 rounded-full object-cover border border-[var(--accent-primary)] shrink-0"
+          />
+          <button
+            onclick="openCreatePostModal()"
+            class="flex-1 text-left px-4 py-2.5 rounded-full surface-elevated text-theme-secondary text-xs sm:text-sm hover:border-[var(--accent-primary)] transition truncate"
+          >
+            Share an ad campaign, teaser look, brand video, or update your production cart...
+          </button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3 pt-3 border-t border-theme">
+          <button onclick="openCreatePostModal('Image Ad')" class="flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl hover:bg-[var(--bg-elevated)] text-xs font-semibold transition">
+            <i class="fa-solid fa-image text-emerald-400"></i> Image Ad
+          </button>
+          <button onclick="openCreatePostModal('Video Ad')" class="flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl hover:bg-[var(--bg-elevated)] text-xs font-semibold transition">
+            <i class="fa-solid fa-clapperboard text-amber-400"></i> Video Ad
+          </button>
+          <button onclick="openCreatePostModal('Teaser Look')" class="flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl hover:bg-[var(--bg-elevated)] text-xs font-semibold transition">
+            <i class="fa-solid fa-sparkles text-pink-400"></i> Teaser Look
+          </button>
+          <button onclick="openCreatePostModal('Cart Update')" class="flex items-center justify-center gap-2 py-2 px-2.5 rounded-xl hover:bg-[var(--bg-elevated)] text-xs font-semibold transition">
+            <i class="fa-solid fa-bag-shopping text-sky-400"></i> Cart Update
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           3. PROFILE & TIMELINE VIEW (TOGGLED WHEN VIEWING USER TIMELINE)
+           ==================================================================== -->
+      <section id="profileTimelineView" class="hidden space-y-5">
+        <div class="surface-card rounded-3xl overflow-hidden">
+          <div class="h-36 sm:h-44 bg-gradient-to-r from-amber-600 via-rose-800 to-slate-900 relative">
+            <button onclick="switchMainView('feed')" class="absolute top-3 left-3 px-3 py-1.5 rounded-full bg-black/60 text-white text-xs font-semibold backdrop-blur-md hover:bg-black/80">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Back to Newsfeed
+            </button>
+            <button onclick="openAccountModal()" class="absolute top-3 right-3 px-3 py-1.5 rounded-full bg-black/60 text-amber-300 text-xs font-semibold backdrop-blur-md hover:bg-black/80">
+              <i class="fa-solid fa-pen-to-square mr-1"></i> Edit Profile
+            </button>
+          </div>
+          <div class="px-5 pb-5 -mt-12 relative">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div class="flex items-end gap-3.5">
+                <img
+                  id="timelineAvatar"
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+                  alt="Avatar"
+                  class="w-24 h-24 rounded-2xl object-cover border-4 border-[var(--bg-card)] shadow-xl"
+                />
+                <div class="pb-1">
+                  <div class="flex items-center gap-2">
+                    <h1 id="timelineName" class="text-xl font-extrabold">Aarav Kapoor</h1>
+                    <span id="timelineRoleBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold accent-badge">Director</span>
+                  </div>
+                  <p id="timelineHandle" class="text-xs text-theme-secondary">@aarav.films • Mumbai, India</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="openCreatePostModal()" class="accent-bg px-4 py-2 rounded-full text-xs font-bold">
+                  <i class="fa-solid fa-plus mr-1"></i> New Timeline Post
+                </button>
+              </div>
+            </div>
+            <p id="timelineBio" class="text-sm text-theme-secondary mt-3">
+              Commercial Film Director &amp; Visual Storyteller. Specializing in luxury bags, laptops, couture fashion films &amp; brand launches.
+            </p>
+            <div class="flex flex-wrap gap-5 mt-4 pt-4 border-t border-theme text-xs">
+              <div><strong id="timelinePostsStat" class="text-sm">14</strong> <span class="text-theme-secondary">Productions</span></div>
+              <div><strong class="text-sm">28.4K</strong> <span class="text-theme-secondary">Followers</span></div>
+              <div><strong class="text-sm">412</strong> <span class="text-theme-secondary">Following</span></div>
+              <div><strong class="text-sm accent-text">4.9 ★</strong> <span class="text-theme-secondary">Client Score</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <h2 class="font-bold text-base">Creator Timeline &amp; Cart Updates</h2>
+          <span class="text-xs text-theme-secondary" id="timelineFilterLabel">Showing creator portfolio &amp; updates</span>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. CATEGORY FILTER BAR & SORT CONTROLS
+           ==================================================================== -->
+      <section class="surface-card rounded-2xl p-3 space-y-3">
+        <!-- Category Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryTabsContainer">
+          <button onclick="filterByCategory('ALL')" data-cat="ALL" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold accent-bg transition">
+            All Feed (900)
+          </button>
+          <button onclick="filterByCategory('Video Ad')" data-cat="Video Ad" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold surface-elevated text-theme-secondary hover:text-theme-primary transition">
+            Video Ads (200)
+          </button>
+          <button onclick="filterByCategory('Video')" data-cat="Video" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold surface-elevated text-theme-secondary hover:text-theme-primary transition">
+            Videos (350)
+          </button>
+          <button onclick="filterByCategory('Image Ad')" data-cat="Image Ad" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold surface-elevated text-theme-secondary hover:text-theme-primary transition">
+            Image Ads (350)
+          </button>
+          <button onclick="filterByCategory('Teaser Look')" data-cat="Teaser Look" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold surface-elevated text-theme-secondary hover:text-theme-primary transition">
+            Teaser Looks
+          </button>
+          <button onclick="filterByCategory('Brand Video')" data-cat="Brand Video" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold surface-elevated text-theme-secondary hover:text-theme-primary transition">
+            Brand Videos
+          </button>
+          <button onclick="filterByCategory('Industry Announcement')" data-cat="Industry Announcement" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold surface-elevated text-theme-secondary hover:text-theme-primary transition">
+            Industry News
+          </button>
+          <button onclick="filterByCategory('Cart Update')" data-cat="Cart Update" class="cat-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold surface-elevated text-theme-secondary hover:text-theme-primary transition">
+            Cart Updates
+          </button>
+        </div>
+
+        <!-- Results Counter & Sort Dropdown -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-theme text-xs">
+          <div class="text-theme-secondary">
+            Showing <strong id="visibleCountLabel" class="text-theme-primary">12</strong> of
+            <strong id="filteredTotalLabel" class="accent-text">900</strong> productions
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="sortFeedSelect" class="text-theme-muted">Sort:</label>
+            <select
+              id="sortFeedSelect"
+              onchange="handleSortChange(this.value)"
+              class="surface-elevated text-theme-primary rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none"
+            >
+              <option value="trending">Trending &amp; Featured</option>
+              <option value="recent">Most Recent</option>
+              <option value="rating">Highest Rated (5★)</option>
+              <option value="popular">Most Loved</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           5. NEWSFEED STREAM CONTAINER
+           ==================================================================== -->
+      <div id="feedPostsContainer" class="flex flex-col gap-5"></div>
+
+      <!-- Load More / Pagination Trigger -->
+      <div id="loadMoreContainer" class="py-4 flex flex-col items-center gap-2">
+        <button
+          id="loadMoreBtn"
+          onclick="loadMorePosts()"
+          class="px-6 py-2.5 rounded-full surface-card hover:border-[var(--accent-primary)] text-xs sm:text-sm font-bold flex items-center gap-2 transition"
+        >
+          <i class="fa-solid fa-angles-down accent-text"></i>
+          <span>Load More Productions</span>
+        </button>
+        <p id="paginationProgressText" class="text-[11px] text-theme-muted"></p>
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         RIGHT SIDEBAR: PRODUCTION CART, FEATURED TALENT & INDUSTRY PULSE
+         ====================================================================== -->
+    <aside class="hidden lg:flex lg:col-span-3 flex-col gap-5 sticky top-20 h-[calc(100vh-6rem)] overflow-y-auto pl-1">
+
+      <!-- Production Cart & Quick Publish Card -->
+      <div class="surface-card rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-bag-shopping accent-text"></i>
+            <h3 class="font-bold text-sm">Production Cart</h3>
+          </div>
+          <span id="sidebarCartCount" class="text-xs font-bold px-2 py-0.5 rounded-full accent-badge">2 Items</span>
+        </div>
+        <p class="text-xs text-theme-secondary mb-3">
+          Shortlist ad campaigns, talent bookings &amp; commercial packages, then publish your cart update to the feed.
+        </p>
+        <div id="sidebarCartPreview" class="space-y-2 mb-3 max-h-44 overflow-y-auto"></div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="toggleCartDrawer()" class="py-2 px-3 rounded-xl surface-elevated text-xs font-semibold hover:border-[var(--accent-primary)] transition">
+            Open Cart
+          </button>
+          <button onclick="publishCartUpdateToFeed()" class="py-2 px-3 rounded-xl accent-bg text-xs font-bold transition">
+            Post Update
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured Bollywood & Editorial Campaign Icons -->
+      <div class="surface-card rounded-2xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-sm">Spotlight Lookbooks</h3>
+          <span class="text-[10px] uppercase font-bold accent-text">Couture &amp; Tech</span>
+        </div>
+        <div class="space-y-3">
+          <div onclick="searchForTerm('Deepika')" class="flex items-center gap-3 p-2 rounded-xl hover:bg-[var(--bg-elevated)] cursor-pointer transition">
+            <img
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
+              alt="Deepika"
+              class="w-11 h-11 rounded-full object-cover border-2 border-amber-400"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold truncate">Deepika Couture Edit</div>
+              <div class="text-[11px] text-theme-secondary truncate">Luxury Bags &amp; Evening Wear</div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-theme-muted"></i>
+          </div>
+
+          <div onclick="searchForTerm('Katrina')" class="flex items-center gap-3 p-2 rounded-xl hover:bg-[var(--bg-elevated)] cursor-pointer transition">
+            <img
+              src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=120&q=80"
+              alt="Katrina"
+              class="w-11 h-11 rounded-full object-cover border-2 border-rose-400"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold truncate">Katrina Studio Series</div>
+              <div class="text-[11px] text-theme-secondary truncate">Ultrabook Tech &amp; Resort Look</div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-theme-muted"></i>
+          </div>
+
+          <div onclick="searchForTerm('Sonal')" class="flex items-center gap-3 p-2 rounded-xl hover:bg-[var(--bg-elevated)] cursor-pointer transition">
+            <img
+              src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=120&q=80"
+              alt="Sonal"
+              class="w-11 h-11 rounded-full object-cover border-2 border-sky-400"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-bold truncate">Sonal Resort &amp; Lounge</div>
+              <div class="text-[11px] text-theme-secondary truncate">Designer Apparel &amp; Accessories</div>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-theme-muted"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trending Industry Announcements -->
+      <div class="surface-card rounded-2xl p-4">
+        <h3 class="font-bold text-sm mb-3">Industry Announcements</h3>
+        <div class="space-y-3 text-xs">
+          <div onclick="filterByCategory('Industry Announcement')" class="p-2.5 rounded-xl surface-elevated cursor-pointer hover:border-[var(--accent-primary)] transition">
+            <span class="text-[10px] font-bold uppercase text-amber-400">Casting &amp; Production</span>
+            <p class="font-semibold mt-0.5">Dharma &amp; Red Chillies Ad Wing open Q4 luxury brand slots</p>
+            <span class="text-[10px] text-theme-muted mt-1 block">2h ago • Mumbai</span>
+          </div>
+          <div onclick="filterByCategory('Brand Video')" class="p-2.5 rounded-xl surface-elevated cursor-pointer hover:border-[var(--accent-primary)] transition">
+            <span class="text-[10px] font-bold uppercase text-sky-400">Tech Campaign</span>
+            <p class="font-semibold mt-0.5">ZenBook Pro &amp; Milano Tote 2026 Commercial Reel Premiere</p>
+            <span class="text-[10px] text-theme-muted mt-1 block">5h ago • Bengaluru</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ========================================================================
+       MOBILE BOTTOM NAVIGATION BAR
+       ======================================================================== -->
+  <nav class="lg:hidden sticky bottom-0 z-40 surface-secondary/95 backdrop-blur-md border-t border-theme px-4 py-2 flex items-center justify-around">
+    <button onclick="switchMainView('feed'); filterByCategory('ALL')" class="flex flex-col items-center gap-0.5 text-xs accent-text font-semibold">
+      <i class="fa-solid fa-house text-base"></i>
+      <span>Feed</span>
+    </button>
+    <button onclick="filterByCategory('Video Ad')" class="flex flex-col items-center gap-0.5 text-xs text-theme-secondary">
+      <i class="fa-solid fa-film text-base"></i>
+      <span>Video Ads</span>
+    </button>
+    <button onclick="openCreatePostModal()" class="w-11 h-11 -mt-5 rounded-full accent-bg flex items-center justify-center shadow-lg text-base">
+      <i class="fa-solid fa-plus"></i>
+    </button>
+    <button onclick="toggleCartDrawer()" class="flex flex-col items-center gap-0.5 text-xs text-theme-secondary">
+      <i class="fa-solid fa-bag-shopping text-base"></i>
+      <span>Cart</span>
+    </button>
+    <button onclick="switchMainView('profile')" class="flex flex-col items-center gap-0.5 text-xs text-theme-secondary">
+      <i class="fa-solid fa-user text-base"></i>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================
+       MODAL 1: CREATE / UPLOAD PRODUCTION POST STUDIO
+       ======================================================================== -->
+  <div id="createPostModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-5">
+    <div class="surface-card w-full max-w-xl rounded-3xl overflow-hidden shadow-2xl animate-pop">
+      <div class="px-5 py-4 border-b border-theme flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg accent-bg flex items-center justify-center">
+            <i class="fa-solid fa-clapperboard text-sm"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base">Studio Upload &amp; Post Composer</h3>
+            <p class="text-[11px] text-theme-secondary">Publish to the Jaadu live feed &amp; your creator timeline</p>
+          </div>
+        </div>
+        <button onclick="closeCreatePostModal()" class="w-8 h-8 rounded-full surface-elevated flex items-center justify-center text-theme-secondary hover:text-theme-primary">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="createPostForm" onsubmit="submitNewPost(event)" class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-theme-secondary mb-1">Post Category / Format</label>
+            <select id="postCategoryInput" onchange="togglePostFormFields()" class="w-full px-3 py-2.5 rounded-xl surface-elevated text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]">
+              <option value="Image Ad">Image Ad / Editorial Still</option>
+              <option value="Video Ad">Commercial Video Ad</option>
+              <option value="Video">Production Video / BTS</option>
+              <option value="Teaser Look">Teaser Look (Model / Couture)</option>
+              <option value="Brand Video">Brand Video Showcase</option>
+              <option value="Industry Announcement">Industry Announcement</option>
+              <option value="Cart Update">Cart / Showcase Works Update</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-theme-secondary mb-1">Brand / Campaign Tag</label>
+            <input
+              id="postBrandInput"
+              type="text"
+              required
+              placeholder="e.g. LuxeMilano Bags, Dell XPS, Sabyasachi..."
+              value="Vogue Luxe Couture"
+              class="w-full px-3 py-2.5 rounded-xl surface-elevated text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-theme-secondary mb-1">Campaign Headline / Title</label>
+          <input
+            id="postTitleInput"
+            type="text"
+            required
+            placeholder="e.g. Autumn Couture Handbag & Ultrabook Commercial Teaser"
+            class="w-full px-3 py-2.5 rounded-xl surface-elevated text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-theme-secondary mb-1">Director's Caption &amp; Credits</label>
+          <textarea
+            id="postCaptionInput"
+            rows="3"
+            required
+            placeholder="Describe lighting, talent, wardrobe, agency credits, or cart availability..."
+            class="w-full px-3 py-2.5 rounded-xl surface-elevated text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+          ></textarea>
+        </div>
+
+        <!-- Media URL + Quick One-Click Sample Media Presets -->
+        <div id="mediaUrlFieldGroup">
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-semibold text-theme-secondary">Media URL (Image or MP4 Video)</label>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="applySamplePreset('fashionImg')" class="text-[10px] px-2 py-0.5 rounded accent-badge font-semibold">
+                + Fashion Still
+              </button>
+              <button type="button" onclick="applySamplePreset('laptopImg')" class="text-[10px] px-2 py-0.5 rounded accent-badge font-semibold">
+                + Tech &amp; Bag Ad
+              </button>
+              <button type="button" onclick="applySamplePreset('videoAd')" class="text-[10px] px-2 py-0.5 rounded accent-badge font-semibold">
+                + MP4 Video Ad
+              </button>
+            </div>
+          </div>
+          <input
+            id="postMediaUrlInput"
+            type="url"
+            placeholder="https://images.unsplash.com/... or https://...mp4"
+            value="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80"
+            class="w-full px-3 py-2.5 rounded-xl surface-elevated text-xs focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-theme-secondary mb-1">Package / Booking Rate ($)</label>
+            <input
+              id="postPriceInput"
+              type="number"
+              min="0"
+              value="2400"
+              class="w-full px-3 py-2.5 rounded-xl surface-elevated text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-theme-secondary mb-1">Featured Talent / Model</label>
+            <input
+              id="postTalentInput"
+              type="text"
+              placeholder="e.g. Deepika P., Katrina K., Sonal C."
+              value="Deepika Editorial Studio"
+              class="w-full px-3 py-2.5 rounded-xl surface-elevated text-sm focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]"
+            />
+          </div>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeCreatePostModal()" class="px-4 py-2.5 rounded-xl surface-elevated text-xs font-semibold">
+            Cancel
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl accent-bg text-xs sm:text-sm font-bold shadow-lg">
+            <i class="fa-solid fa-paper-plane mr-1.5"></i> Publish to Newsfeed
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: ACCOUNT CREATION, ROLE SWITCHER & PROFILE EDITOR
+       ======================================================================== -->
+  <div id="accountModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-5">
+    <div class="surface-card w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 border-b border-theme flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Jaadu Creator &amp; Brand Account</h3>
+          <p class="text-[11px] text-theme-secondary">Create a new profile or switch studio roles</p>
+        </div>
+        <button onclick="closeAccountModal()" class="w-8 h-8 rounded-full surface-elevated flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <!-- Quick Switch Preset Profiles -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-theme-secondary mb-2">Quick Switch Demo Accounts</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="switchPresetAccount('director')" class="p-2.5 rounded-xl surface-elevated hover:border-[var(--accent-primary)] text-left transition">
+              <div class="text-xs font-bold">Aarav Kapoor</div>
+              <div class="text-[10px] accent-text font-semibold">Director • Mumbai</div>
+            </button>
+            <button type="button" onclick="switchPresetAccount('producer')" class="p-2.5 rounded-xl surface-elevated hover:border-[var(--accent-primary)] text-left transition">
+              <div class="text-xs font-bold">Meera Malhotra</div>
+              <div class="text-[10px] text-emerald-400 font-semibold">Producer • Dharma Ads</div>
+            </button>
+            <button type="button" onclick="switchPresetAccount('actor')" class="p-2.5 rounded-xl surface-elevated hover:border-[var(--accent-primary)] text-left transition">
+              <div class="text-xs font-bold">Sonal Chauhan Studio</div>
+              <div class="text-[10px] text-pink-400 font-semibold">Actor / Model • Couture</div>
+            </button>
+            <button type="button" onclick="switchPresetAccount('consumer')" class="p-2.5 rounded-xl surface-elevated hover:border-[var(--accent-primary)] text-left transition">
+              <div class="text-xs font-bold">Rohan Verma (Brand)</div>
+              <div class="text-[10px] text-sky-400 font-semibold">Consumer / Brand Buyer</div>
+            </button>
+          </div>
+        </div>
+
+        <hr class="border-theme" />
+
+        <!-- Create / Update Custom Account Form -->
+        <form onsubmit="saveCustomAccount(event)" class="space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-theme-secondary">Create New Account / Edit Current Profile</div>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-theme-secondary mb-1">Full Name / Studio Name</label>
+              <input id="accNameInput" type="text" required class="w-full px-3 py-2 rounded-xl surface-elevated text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-theme-secondary mb-1">Account Role</label>
+              <select id="accRoleInput" class="w-full px-3 py-2 rounded-xl surface-elevated text-sm font-semibold">
+                <option value="Director">Director</option>
+                <option value="Producer">Producer</option>
+                <option value="Actor">Actor / Model</option>
+                <option value="Consumer">Consumer / Brand Buyer</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-theme-secondary mb-1">Handle (@username)</label>
+              <input id="accHandleInput" type="text" required class="w-full px-3 py-2 rounded-xl surface-elevated text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-theme-secondary mb-1">City / Hub</label>
+              <input id="accCityInput" type="text" required class="w-full px-3 py-2 rounded-xl surface-elevated text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-theme-secondary mb-1">Avatar Portrait URL</label>
+            <input id="accAvatarInput" type="url" required class="w-full px-3 py-2 rounded-xl surface-elevated text-xs" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-theme-secondary mb-1">Bio &amp; Production Specialties</label>
+            <textarea id="accBioInput" rows="2" required class="w-full px-3 py-2 rounded-xl surface-elevated text-xs"></textarea>
+          </div>
+
+          <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeAccountModal()" class="px-4 py-2 rounded-xl surface-elevated text-xs font-semibold">Close</button>
+            <button type="submit" class="px-5 py-2 rounded-xl accent-bg text-xs font-bold">Save &amp; Activate Account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: FULLSCREEN VIDEO & CAMPAIGN THEATER LIGHTBOX
+       ======================================================================== -->
+  <div id="theaterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-3 sm:p-6">
+    <div class="surface-card w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 border-b border-theme flex items-center justify-between">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="theaterBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase accent-badge">Video Ad</span>
+          <h3 id="theaterTitle" class="font-bold text-sm sm:text-base truncate">Campaign Preview</h3>
+        </div>
+        <button onclick="closeTheaterModal()" class="w-8 h-8 rounded-full surface-elevated flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="theaterMediaSlot" class="bg-black flex items-center justify-center max-h-[70vh] overflow-hidden"></div>
+      <div class="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p id="theaterCreator" class="text-xs font-bold accent-text"></p>
+          <p id="theaterCaption" class="text-xs text-theme-secondary mt-0.5 max-w-2xl"></p>
+        </div>
+        <button id="theaterAddCartBtn" class="px-4 py-2 rounded-full accent-bg text-xs font-bold">
+          <i class="fa-solid fa-bag-shopping mr-1"></i> Add to Production Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SLIDE-OVER DRAWER: PRODUCTION CART & SHOWCASE WORKS
+       ======================================================================== -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/70 backdrop-blur-sm">
+    <div class="surface-secondary w-full max-w-md h-full flex flex-col border-l border-theme shadow-2xl">
+      <div class="p-5 border-b border-theme flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base flex items-center gap-2">
+            <i class="fa-solid fa-bag-shopping accent-text"></i>
+            <span>Production Cart &amp; Works</span>
+          </h3>
+          <p class="text-xs text-theme-secondary">Selected campaigns, ad slots &amp; model lookbooks</p>
+        </div>
+        <button onclick="toggleCartDrawer()" class="w-8 h-8 rounded-full surface-elevated flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="cartDrawerItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <div class="p-5 border-t border-theme surface-card space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-theme-secondary">Estimated Production Total</span>
+          <span id="cartTotalAmount" class="font-extrabold text-lg accent-text">$0</span>
+        </div>
+        <button onclick="publishCartUpdateToFeed()" class="w-full py-3 rounded-xl accent-bg text-xs sm:text-sm font-bold shadow-lg flex items-center justify-center gap-2">
+          <i class="fa-solid fa-bullhorn"></i>
+          <span>Publish Cart &amp; Works Update to Feed</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION BANNER
+       ======================================================================== -->
+  <div id="toastContainer" class="fixed bottom-16 lg:bottom-6 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ========================================================================
+       APPLICATION JAVASCRIPT: 900-ITEM CATALOG, SLIDER, INTERACTIONS & STATE
+       ======================================================================== -->
+  <script>
+    /* ========================================================================
+       A. HERO SLIDER DATA (BOLLYWOOD COUTURE & BRAND CAMPAIGN SPOTLIGHTS)
+       ======================================================================== */
+    const HERO_SLIDES = [
+      {
+        id: 'hero-1',
+        badge: 'Couture & Luxury Handbags • 2026 Campaign',
+        title: 'Deepika Padukone — Milan Couture & Sovereign Tote Series',
+        subtitle: 'Shot on ARRI Alexa 35 • Haute Couture Evening Silhouettes, Designer Leather Bags & Editorial Stills',
+        talent: 'Deepika Padukone',
+        brand: 'Sovereign Milano',
+        image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1600&q=85',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        price: 8500
+      },
+      {
+        id: 'hero-2',
+        badge: 'Ultrabook Tech & Resort Couture • Brand Film',
+        title: 'Katrina Kaif — LuminaBook Pro X & Riviera Resort Lookbook',
+        subtitle: '4K Commercial Ad Spot • Ultra-thin Creator Laptops paired with High-Fashion Resort & Activewear',
+        talent: 'Katrina Kaif',
+        brand: 'LuminaBook Pro',
+        image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1600&q=85',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+        price: 7200
+      },
+      {
+        id: 'hero-3',
+        badge: 'Designer Lounge & Signature Bags • Teaser Look',
+        title: 'Sonal Chauhan — Velvet Dusk Couture & Weekender Collection',
+        subtitle: 'Luxury Resort Apparel, Structured Travel Bags & High-Contrast Studio Campaign Teaser',
+        talent: 'Sonal Chauhan',
+        brand: 'Velvet Dusk Paris',
+        image: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=1600&q=85',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4',
+        price: 6400
+      },
+      {
+        id: 'hero-4',
+        badge: 'Tech & Luxury Accessories • Global TVC',
+        title: 'Aurelia Executive Series — Studio Laptops & Monogram Bags',
+        subtitle: 'Directed by Aarav Kapoor • Multi-format Commercial Video Ad & Print Lookbook Campaign',
+        talent: 'Deepika & Studio Ensemble',
+        brand: 'Aurelia Atelier',
+        image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=85',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
+        price: 5900
+      }
+    ];
+
+    /* ========================================================================
+       B. RELIABLE MEDIA POOLS (HIGH-RES FASHION/BAGS/LAPTOPS + MP4 VIDEOS)
+       ======================================================================== */
+    const VERIFIED_IMAGES = [
+      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1100&q=80',
+      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=80',
+      'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=1100&q=80',
+      'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1100&q=80',
+      'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1100&q=80', // Luxury handbag
+      'https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=1100&q=80', // Designer bag
+      'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1100&q=80', // Modern laptop
+      'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1100&q=80', // Studio MacBook
+      'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1100&q=80', // Editorial fashion model
+      'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=1100&q=80', // Couture modeling
+      'https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1100&q=80', // Runway apparel
+      'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1100&q=80'  // Luxury fashion look
+    ];
+
+    const VERIFIED_VIDEOS = [
+      'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+      'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+      'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+      'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4',
+      'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
+      'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
+      'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4'
+    ];
+
+    const CREATOR_ROSTER = [
+      { name: 'Aarav Kapoor', handle: '@aarav.films', role: 'Director', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80' },
+      { name: 'Meera Malhotra', handle: '@meera.produces', role: 'Producer', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80' },
+      { name: 'Deepika Studio Edit', handle: '@deepika.couture', role: 'Actor', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80' },
+      { name: 'Katrina Campaign Reel', handle: '@katrina.studio', role: 'Actor', avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=150&q=80' },
+      { name: 'Sonal Chauhan Lookbook', handle: '@sonal.official', role: 'Actor', avatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=150&q=80' },
+      { name: 'Vikramaditya Motion', handle: '@vikram.dp', role: 'Director', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80' },
+      { name: 'Lumina Tech Brands', handle: '@luminatech.in', role: 'Consumer', avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&q=80' },
+      { name: 'Sovereign Luxury Bags', handle: '@sovereign.bags', role: 'Producer', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80' }
+    ];
+
+    const CAMPAIGN_TEMPLATES = [
+      {
+        brand: 'Sovereign Milano Bags',
+        talent: 'Deepika Padukone Edit',
+        title: 'Sovereign Quilted Leather Tote & Couture Evening Campaign',
+        caption: 'High-contrast studio lighting showcasing hand-stitched Italian calfskin bags paired with evening couture silhouettes. Available for licensing & print syndication.'
+      },
+      {
+        brand: 'LuminaBook Pro X16',
+        talent: 'Katrina Kaif Studio',
+        title: 'Ultra-Slim Creator Laptop & Executive Travel Ad Spot',
+        caption: 'Filmed at 120fps on anamorphic lenses. Highlighting all-day studio battery life, brushed titanium chassis, and luxury travel lifestyle.'
+      },
+      {
+        brand: 'Velvet Dusk Couture',
+        talent: 'Sonal Chauhan',
+        title: 'Resort Wear, Designer Lounge & Statement Clutch Teaser Look',
+        caption: 'Behind-the-scenes teaser look from our Mumbai sea-facing soundstage. Full 60-second commercial master ready for brand acquisition.'
+      },
+      {
+        brand: 'Aurelia Atelier',
+        talent: 'Deepika & Ensemble',
+        title: 'Monogram Weekender Bag & Runway Apparel Brand Film',
+        caption: 'A cinematic blend of architectural shadows, warm gold rim lighting, and contemporary luxury accessories for the 2026 festive season.'
+      },
+      {
+        brand: 'Zenith Studio Gear',
+        talent: 'Katrina Campaign Unit',
+        title: 'Next-Gen OLED Ultrabook Commercial — Director’s Cut',
+        caption: 'Precision color grading and dynamic camera movement crafted for global digital billboard and OTT pre-roll ad placements.'
+      },
+      {
+        brand: 'Jaadu Casting & Production',
+        talent: 'All-Star Roster',
+        title: 'Q4 Luxury Fashion, Bags & Consumer Tech Commercial Slate Open',
+        caption: 'Producers and brands can now add complete turnkey ad packages directly to their Jaadu Production Cart for immediate booking.'
+      }
+    ];
+
+    /* ========================================================================
+       C. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+       ======================================================================== */
+    const STORAGE_KEYS = {
+      THEME: 'jaadu_theme_v1',
+      USER: 'jaadu_user_v1',
+      CUSTOM_POSTS: 'jaadu_custom_posts_v1',
+      INTERACTIONS: 'jaadu_interactions_v1',
+      CART: 'jaadu_cart_v1'
+    };
+
+    const PRESET_ACCOUNTS = {
+      director: {
+        name: 'Aarav Kapoor',
+        role: 'Director',
+        handle: '@aarav.films',
+        city: 'Mumbai',
+        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+        bio: 'Commercial Film Director & Visual Storyteller. Luxury Fashion, Bags, Ultrabooks & Couture Campaigns.'
+      },
+      producer: {
+        name: 'Meera Malhotra',
+        role: 'Producer',
+        handle: '@meera.produces',
+        city: 'Mumbai',
+        avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+        bio: 'Executive Producer at Dharma Ad Works. Delivering turnkey TVCs, celebrity endorsements & digital campaigns.'
+      },
+      actor: {
+        name: 'Sonal Chauhan Studio',
+        role: 'Actor',
+        handle: '@sonal.official',
+        city: 'Mumbai / Dubai',
+        avatar: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=200&q=80',
+        bio: 'Actor, Model & Brand Ambassador. Available for luxury apparel, handbags, tech & beauty commercials.'
+      },
+      consumer: {
+        name: 'Rohan Verma (Brand)',
+        role: 'Consumer',
+        handle: '@rohan.brandbuyer',
+        city: 'Bengaluru',
+        avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80',
+        bio: 'VP Brand Marketing. Scouting directors, licensing video ads & booking talent lookbooks on Jaadu.'
+      }
+    };
+
+    let currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER)) || PRESET_ACCOUNTS.director;
+    let customPosts = JSON.parse(localStorage.getItem(STORAGE_KEYS.CUSTOM_POSTS)) || [];
+    let userInteractions = JSON.parse(localStorage.getItem(STORAGE_KEYS.INTERACTIONS)) || {};
+    let productionCart = JSON.parse(localStorage.getItem(STORAGE_KEYS.CART)) || [
+      {
+        id: 'item-vad-1',
+        title: 'Sovereign Quilted Leather Tote & Couture Evening Campaign',
+        brand: 'Sovereign Milano Bags',
+        category: 'Video Ad',
+        price: 8500,
+        thumb: VERIFIED_IMAGES[0]
+      },
+      {
+        id: 'item-vid-2',
+        title: 'Ultra-Slim Creator Laptop & Executive Travel Ad Spot',
+        brand: 'LuminaBook Pro X16',
+        category: 'Video',
+        price: 7200,
+        thumb: VERIFIED_IMAGES[1]
+      }
+    ];
+
+    let allCatalogPosts = [];
+    let filteredPosts = [];
+    let activeCategory = 'ALL';
+    let activeSort = 'trending';
+    let searchQuery = '';
+    let currentView = 'feed'; // 'feed' | 'profile'
+    let visibleLimit = 12;
+
+    /* ========================================================================
+       D. GENERATE EXACT 900-ITEM CATALOG (350 IMAGES, 350 VIDEOS, 200 VIDEO ADS)
+       ======================================================================== */
+    function buildFullCatalog() {
+      const items = [];
+
+      // Helper to create deterministic realistic entries
+      const makeItem = (index, coreType, subCategory) => {
+        const creator = CREATOR_ROSTER[index % CREATOR_ROSTER.length];
+        const tpl = CAMPAIGN_TEMPLATES[index % CAMPAIGN_TEMPLATES.length];
+        const isVideo = coreType === 'Video' || coreType === 'Video Ad';
+        const imgUrl = VERIFIED_IMAGES[index % VERIFIED_IMAGES.length];
+        const vidUrl = VERIFIED_VIDEOS[index % VERIFIED_VIDEOS.length];
+        const ratingAvg = (4.3 + ((index * 7) % 7) * 0.1).toFixed(1);
+        const ratingCount = 18 + ((index * 13) % 190);
+
+        return {
+          id: `jaadu-${coreType.replace(/\s+/g, '').toLowerCase()}-${index}`,
+          serial: index + 1,
+          coreType, // 'Image Ad' (350), 'Video' (350), 'Video Ad' (200)
+          category: subCategory,
+          creatorName: creator.name,
+          creatorHandle: creator.handle,
+          creatorRole: creator.role,
+          creatorAvatar: creator.avatar,
+          brand: tpl.brand,
+          talent: tpl.talent,
+          title: `${tpl.title} #${index + 1}`,
+          caption: tpl.caption,
+          mediaType: isVideo ? 'video' : 'image',
+          imageUrl: imgUrl,
+          videoUrl: isVideo ? vidUrl : null,
+          price: 1500 + ((index % 15) * 450),
+          likes: 42 + ((index * 19) % 640),
+          loves: 28 + ((index * 11) % 480),
+          ratingAvg: parseFloat(ratingAvg),
+          ratingCount,
+          timestamp: Date.now() - (index * 3600 * 1000),
+          comments: [
+            {
+              id: `c-${index}-1`,
+              author: 'Meera Malhotra',
+              role: 'Producer',
+              text: 'Superb framing and color grading! Ready for commercial broadcast.'
+            },
+            {
+              id: `c-${index}-2`,
+              author: 'Rohan Verma',
+              role: 'Brand Buyer',
+              text: 'Added to our Q4 brand shortlist. Love the styling and pacing.'
+            }
+          ]
+        };
+      };
+
+      // 1. 200 Video Ads (includes Brand Videos)
+      for (let i = 0; i < 200; i++) {
+        const sub = i % 5 === 0 ? 'Brand Video' : 'Video Ad';
+        items.push(makeItem(i, 'Video Ad', sub));
+      }
+
+      // 2. 350 Videos (includes Teaser Looks & Production Videos)
+      for (let i = 0; i < 350; i++) {
+        const sub = i % 4 === 0 ? 'Teaser Look' : 'Video';
+        items.push(makeItem(i, 'Video', sub));
+      }
+
+      // 3. 350 Image Ads (includes Teaser Looks, Industry Announcements & Image Ads)
+      for (let i = 0; i < 350; i++) {
+        let sub = 'Image Ad';
+        if (i % 12 === 0) sub = 'Industry Announcement';
+        else if (i % 5 === 0) sub = 'Teaser Look';
+        items.push(makeItem(i, 'Image Ad', sub));
+      }
+
+      // Interleave catalog nicely so initial feed shows diverse Video Ads, Videos & Image Ads
+      const interleaved = [];
+      const vAds = items.filter(x => x.coreType === 'Video Ad');
+      const vids = items.filter(x => x.coreType === 'Video');
+      const imgs = items.filter(x => x.coreType === 'Image Ad');
+
+      const maxLen = Math.max(vAds.length, vids.length, imgs.length);
+      for (let i = 0; i < maxLen; i++) {
+        if (vAds[i]) interleaved.push(vAds[i]);
+        if (imgs[i]) interleaved.push(imgs[i]);
+        if (vids[i]) interleaved.push(vids[i]);
+      }
+
+      allCatalogPosts = [...customPosts, ...interleaved];
+      updateCatalogStatsUI();
+    }
+
+    function updateCatalogStatsUI() {
+      const imgCount = allCatalogPosts.filter(p => p.coreType === 'Image Ad').length;
+      const vidCount = allCatalogPosts.filter(p => p.coreType === 'Video').length;
+      const vadCount = allCatalogPosts.filter(p => p.coreType === 'Video Ad').length;
+      const total = allCatalogPosts.length;
+
+      document.getElementById('headerCatalogStats').textContent = `${imgCount} Images • ${vidCount} Videos • ${vadCount} Video Ads`;
+      document.getElementById('navTotalBadge').textContent = total;
+      document.getElementById('navImagesCount').textContent = imgCount;
+      document.getElementById('navVideosCount').textContent = vidCount;
+      document.getElementById('navVideoAdsCount').textContent = vadCount;
+      document.getElementById('statImagesCount').textContent = imgCount;
+      document.getElementById('statVideosCount').textContent = vidCount;
+      document.getElementById('statVideoAdsCount').textContent = vadCount;
+    }
+
+    /* ========================================================================
+       E. 3-OPTION THEME SWITCHER LOGIC
+       ======================================================================== */
+    function setTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      localStorage.setItem(STORAGE_KEYS.THEME, themeName);
+
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-theme-btn') === themeName;
+        if (isMatch) {
+          btn.classList.add('accent-bg', 'shadow-sm');
+          btn.classList.remove('text-theme-secondary');
+        } else {
+          btn.classList.remove('accent-bg', 'shadow-sm');
+          btn.classList.add('text-theme-secondary');
+        }
+      });
+    }
+
+    /* ========================================================================
+       F. HERO COVER SLIDER (5-SECOND AUTO-ADVANCE + PROGRESS BAR)
+       ======================================================================== */
+    let currentHeroIndex = 0;
+    let heroProgress = 0;
+    let heroPaused = false;
+    let heroTimerInterval = null;
+
+    function initHeroSlider() {
+      const container = document.getElementById('heroSlidesContainer');
+      const dotsContainer = document.getElementById('heroDotsContainer');
+
+      container.innerHTML = HERO_SLIDES.map((slide, idx) => `
+        <div class="hero-slide ${idx === 0 ? 'active' : ''}" data-slide-idx="${idx}">
+          <img
+            src="${slide.image}"
+            alt="${slide.title}"
+            onerror="this.src='https://placehold.co/1600x900/181d2a/f59e0b?text=JAADU+COUTURE+CAMPAIGN'"
+            class="w-full h-full object-cover object-top"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/15"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-7 flex flex-col justify-end">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-400 text-black">
+                ${slide.brand}
+              </span>
+              <span class="text-[11px] text-amber-200/90 font-medium">${slide.badge}</span>
+            </div>
+            <h2 class="font-editorial text-lg sm:text-2xl md:text-3xl font-bold text-white leading-tight max-w-2xl">
+              ${slide.title}
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-200/90 mt-1.5 max-w-xl line-clamp-2">
+              ${slide.subtitle}
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 mt-3.5">
+              <button
+                onclick="openHeroCampaignTheater(${idx})"
+                class="px-4 py-2 rounded-full bg-amber-400 hover:bg-amber-300 text-black text-xs font-extrabold flex items-center gap-2 shadow-lg transition cursor-pointer"
+              >
+                <i class="fa-solid fa-play"></i> Watch Campaign Film
+              </button>
+              <button
+                onclick="addHeroToCart(${idx})"
+                class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-md border border-white/25 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+              >
+                <i class="fa-solid fa-bag-shopping text-amber-300"></i> Book ($${slide.price.toLocaleString()})
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      dotsContainer.innerHTML = HERO_SLIDES.map((_, idx) => `
+        <button
+          onclick="goToHeroSlide(${idx})"
+          aria-label="Slide ${idx + 1}"
+          class="hero-dot h-2 rounded-full transition-all ${idx === 0 ? 'w-6 bg-amber-400' : 'w-2 bg-white/50 hover:bg-white'}"
+        ></button>
+      `).join('');
+
+      startHeroTimer();
+    }
+
+    function startHeroTimer() {
+      if (heroTimerInterval) clearInterval(heroTimerInterval);
+      heroTimerInterval = setInterval(() => {
+        if (heroPaused) return;
+        heroProgress += 2; // 100ms * 50 ticks = 5000ms (5 seconds)
+        const bar = document.getElementById('heroProgressBar');
+        if (bar) bar.style.width = `${heroProgress}%`;
+
+        if (heroProgress >= 100) {
+          nextHeroSlide();
+        }
+      }, 100);
+    }
+
+    function goToHeroSlide(index) {
+      currentHeroIndex = (index + HERO_SLIDES.length) % HERO_SLIDES.length;
+      heroProgress = 0;
+      const bar = document.getElementById('heroProgressBar');
+      if (bar) bar.style.width = '0%';
+
+      document.querySelectorAll('.hero-slide').forEach((el, idx) => {
+        el.classList.toggle('active', idx === currentHeroIndex);
+      });
+      document.querySelectorAll('.hero-dot').forEach((dot, idx) => {
+        if (idx === currentHeroIndex) {
+          dot.classList.remove('w-2', 'bg-white/50');
+          dot.classList.add('w-6', 'bg-amber-400');
+        } else {
+          dot.classList.remove('w-6', 'bg-amber-400');
+          dot.classList.add('w-2', 'bg-white/50');
+        }
+      });
+    }
+
+    function nextHeroSlide() {
+      goToHeroSlide(currentHeroIndex + 1);
+    }
+
+    function prevHeroSlide() {
+      goToHeroSlide(currentHeroIndex - 1);
+    }
+
+    function pauseHeroSlider() {
+      heroPaused = true;
+    }
+
+    function resumeHeroSlider() {
+      heroPaused = false;
+    }
+
+    function openHeroCampaignTheater(idx) {
+      const slide = HERO_SLIDES[idx];
+      openTheaterWithData({
+        id: slide.id,
+        category: 'Couture Video Ad',
+        title: slide.title,
+        creatorName: `${slide.talent} • ${slide.brand}`,
+        caption: slide.subtitle,
+        mediaType: 'video',
+        videoUrl: slide.videoUrl,
+        imageUrl: slide.image,
+        price: slide.price,
+        brand: slide.brand
+      });
+    }
+
+    function addHeroToCart(idx) {
+      const slide = HERO_SLIDES[idx];
+      addItemToCart({
+        id: slide.id,
+        title: slide.title,
+        brand: slide.brand,
+        category: 'Couture Campaign',
+        price: slide.price,
+        thumb: slide.image
+      });
+    }
+
+    /* ========================================================================
+       G. FILTERING, SEARCHING, SORTING & NEWSFEED RENDERING
+       ======================================================================== */
+    function applyFeedFilters() {
+      const q = searchQuery.trim().toLowerCase();
+
+      filteredPosts = allCatalogPosts.filter(post => {
+        // Profile view filter
+        if (currentView === 'profile') {
+          const isUserPost = post.isCustomUserPost || post.creatorName === currentUser.name;
+          if (!isUserPost) return false;
+        }
+
+        // Category filter
+        if (activeCategory !== 'ALL') {
+          const matchesCat =
+            post.category === activeCategory ||
+            post.coreType === activeCategory;
+          if (!matchesCat) return false;
+        }
+
+        // Search filter
+        if (q) {
+          const haystack = `${post.title} ${post.caption} ${post.creatorName} ${post.creatorRole} ${post.brand} ${post.talent} ${post.category}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+
+        return true;
+      });
+
+      // Sort
+      if (activeSort === 'recent') {
+        filteredPosts.sort((a, b) => b.timestamp - a.timestamp);
+      } else if (activeSort === 'rating') {
+        filteredPosts.sort((a, b) => getEffectiveRating(b).avg - getEffectiveRating(a).avg);
+      } else if (activeSort === 'popular') {
+        filteredPosts.sort((a, b) => (b.loves + b.likes) - (a.loves + a.likes));
+      }
+
+      renderFeedPosts();
+    }
+
+    function filterByCategory(cat) {
+      activeCategory = cat;
+      visibleLimit = 12;
+
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        const isSelected = btn.getAttribute('data-cat') === cat;
+        if (isSelected) {
+          btn.classList.add('accent-bg');
+          btn.classList.remove('surface-elevated', 'text-theme-secondary');
+        } else {
+          btn.classList.remove('accent-bg');
+          btn.classList.add('surface-elevated', 'text-theme-secondary');
+        }
+      });
+
+      applyFeedFilters();
+    }
+
+    function handleSortChange(sortVal) {
+      activeSort = sortVal;
+      applyFeedFilters();
+    }
+
+    function searchForTerm(term) {
+      searchQuery = term;
+      document.getElementById('globalSearchInput').value = term;
+      document.getElementById('mobileSearchInput').value = term;
+      document.getElementById('clearSearchBtn').classList.remove('hidden');
+      switchMainView('feed');
+      applyFeedFilters();
+    }
+
+    function clearSearch() {
+      searchQuery = '';
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      applyFeedFilters();
+    }
+
+    function loadMorePosts() {
+      visibleLimit += 12;
+      renderFeedPosts();
+    }
+
+    function getEffectiveRating(post) {
+      const state = userInteractions[post.id] || {};
+      if (state.userRating) {
+        const totalScore = post.ratingAvg * post.ratingCount + state.userRating;
+        const newCount = post.ratingCount + 1;
+        return {
+          avg: parseFloat((totalScore / newCount).toFixed(1)),
+          count: newCount,
+          userRating: state.userRating
+        };
+      }
+      return {
+        avg: post.ratingAvg,
+        count: post.ratingCount,
+        userRating: 0
+      };
+    }
+
+    function renderFeedPosts() {
+      const container = document.getElementById('feedPostsContainer');
+      const slice = filteredPosts.slice(0, visibleLimit);
+
+      document.getElementById('visibleCountLabel').textContent = slice.length;
+      document.getElementById('filteredTotalLabel').textContent = filteredPosts.length;
+
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+      const progressText = document.getElementById('paginationProgressText');
+      if (slice.length >= filteredPosts.length) {
+        loadMoreBtn.classList.add('hidden');
+        progressText.textContent = filteredPosts.length === 0
+          ? 'No matching campaigns found. Try clearing your filter or upload a new ad!'
+          : `All ${filteredPosts.length} matching productions loaded.`;
+      } else {
+        loadMoreBtn.classList.remove('hidden');
+        progressText.textContent = `Loaded ${slice.length} of ${filteredPosts.length} items`;
+      }
+
+      if (slice.length === 0) {
+        container.innerHTML = `
+          <div class="surface-card rounded-3xl p-8 text-center space-y-3">
+            <div class="w-14 h-14 rounded-2xl accent-badge mx-auto flex items-center justify-center text-2xl">
+              <i class="fa-solid fa-film"></i>
+            </div>
+            <h3 class="font-bold text-base">No Productions Found Here Yet</h3>
+            <p class="text-xs text-theme-secondary max-w-md mx-auto">
+              Switch categories above or publish your own Image Ad, Video Ad, Teaser Look, or Cart Update to the live timeline.
+            </p>
+            <button onclick="openCreatePostModal()" class="px-5 py-2.5 rounded-full accent-bg text-xs font-bold">
+              + Upload First Production
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = slice.map(post => renderSinglePostCard(post)).join('');
+    }
+
+    function renderSinglePostCard(post) {
+      const state = userInteractions[post.id] || {};
+      const isLiked = !!state.liked;
+      const isLoved = !!state.loved;
+      const likeCount = post.likes + (isLiked ? 1 : 0);
+      const loveCount = post.loves + (isLoved ? 1 : 0);
+      const ratingInfo = getEffectiveRating(post);
+      const allComments = [...post.comments, ...(state.comments || [])];
+
+      const roleBadgeColors = {
+        Director: 'text-amber-400 bg-amber-400/10 border-amber-400/30',
+        Producer: 'text-emerald-400 bg-emerald-400/10 border-emerald-400/30',
+        Actor: 'text-pink-400 bg-pink-400/10 border-pink-400/30',
+        Consumer: 'text-sky-400 bg-sky-400/10 border-sky-400/30'
+      };
+      const roleStyle = roleBadgeColors[post.creatorRole] || 'accent-badge';
+
+      return `
+        <article class="surface-card rounded-3xl overflow-hidden transition hover:border-[var(--accent-primary)]/40" id="card-${post.id}">
+          <!-- Post Card Header -->
+          <div class="p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <img
+                src="${post.creatorAvatar}"
+                alt="${post.creatorName}"
+                onerror="this.src='https://placehold.co/100x100/181d2a/f59e0b?text=J'"
+                class="w-11 h-11 rounded-full object-cover border border-[var(--accent-primary)] shrink-0"
+              />
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-bold text-sm truncate">${post.creatorName}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${roleStyle}">
+                    ${post.creatorRole}
+                  </span>
+                </div>
+                <div class="text-[11px] text-theme-secondary truncate">
+                  ${post.creatorHandle} • <span class="accent-text font-semibold">${post.brand}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase accent-badge">
+                ${post.category}
+              </span>
+            </div>
+          </div>
+
+          <!-- Post Title & Caption -->
+          <div class="px-4 pb-3">
+            <h3 class="font-bold text-sm sm:text-base leading-snug">${post.title}</h3>
+            <p class="text-xs sm:text-sm text-theme-secondary mt-1 leading-relaxed">${post.caption}</p>
+            <div class="flex flex-wrap items-center gap-2 mt-2 text-[11px] text-theme-muted">
+              <span><i class="fa-solid fa-star text-amber-400 mr-1"></i>Talent: <strong class="text-theme-primary">${post.talent}</strong></span>
+              <span>•</span>
+              <span>Package Rate: <strong class="accent-text">$${post.price.toLocaleString()}</strong></span>
+            </div>
+          </div>
+
+          <!-- Media Viewport (Working Inline Video Player or High-Res Editorial Image) -->
+          <div class="relative bg-black/95 overflow-hidden group">
+            ${post.mediaType === 'video' ? `
+              <video
+                src="${post.videoUrl}"
+                poster="${post.imageUrl}"
+                controls
+                playsinline
+                preload="metadata"
+                class="w-full max-h-[460px] object-cover bg-black"
+              ></video>
+              <button
+                onclick="openPostTheater('${post.id}')"
+                title="Open Theater View"
+                class="absolute top-3 right-3 px-3 py-1.5 rounded-full bg-black/70 hover:bg-black text-white text-[11px] font-semibold backdrop-blur-md border border-white/20 flex items-center gap-1.5 transition"
+              >
+                <i class="fa-solid fa-expand text-amber-400"></i> Theater
+              </button>
+            ` : `
+              <img
+                src="${post.imageUrl}"
+                alt="${post.title}"
+                loading="lazy"
+                onclick="openPostTheater('${post.id}')"
+                onerror="this.src='https://placehold.co/1200x750/181d2a/f59e0b?text=JAADU+PRODUCTION+STILL'"
+                class="w-full max-h-[480px] object-cover cursor-pointer transition duration-500 group-hover:scale-[1.02]"
+              />
+              <button
+                onclick="openPostTheater('${post.id}')"
+                class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-black/65 hover:bg-black/85 text-white text-[11px] font-semibold backdrop-blur-md opacity-90 sm:opacity-0 group-hover:opacity-100 transition"
+              >
+                <i class="fa-solid fa-magnifying-glass-plus mr-1 text-amber-400"></i> Inspect Still
+              </button>
+            `}
+          </div>
+
+          <!-- Interactive 5-Star Hover Rating Strip -->
+          <div class="px-4 py-2.5 border-b border-theme surface-elevated/40 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-semibold text-theme-secondary mr-1">Rate Production:</span>
+              <div
+                class="flex items-center gap-0.5"
+                onmouseleave="resetStarHover('${post.id}', ${ratingInfo.userRating})"
+              >
+                ${[1, 2, 3, 4, 5].map(star => `
+                  <button
+                    type="button"
+                    onclick="ratePost('${post.id}', ${star})"
+                    onmouseenter="previewStarHover('${post.id}', ${star})"
+                    data-star-post="${post.id}"
+                    data-star-val="${star}"
+                    aria-label="Rate ${star} stars"
+                    class="star-btn text-sm px-0.5 cursor-pointer ${star <= (ratingInfo.userRating || Math.round(ratingInfo.avg)) ? 'text-amber-400' : 'text-theme-muted'}"
+                  >
+                    <i class="fa-solid fa-star"></i>
+                  </button>
+                `).join('')}
+              </div>
+              <span class="text-xs font-bold ml-1.5 accent-text">${ratingInfo.avg} ★</span>
+              <span class="text-[11px] text-theme-muted">(${ratingInfo.count} reviews)</span>
+            </div>
+
+            ${ratingInfo.userRating ? `
+              <span class="text-[11px] font-semibold text-emerald-400">
+                <i class="fa-solid fa-circle-check mr-1"></i>You rated ${ratingInfo.userRating}/5
+              </span>
+            ` : `
+              <span class="text-[11px] text-theme-muted">Hover &amp; click stars to rate</span>
+            `}
+          </div>
+
+          <!-- Social Actions Bar: Like, Love, Comment Toggle, Add to Cart -->
+          <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 sm:gap-3">
+              <!-- Like Button -->
+              <button
+                onclick="toggleLikePost('${post.id}')"
+                class="px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${isLiked ? 'bg-sky-500/20 text-sky-400 border border-sky-400/40' : 'surface-elevated text-theme-secondary hover:text-theme-primary'}"
+              >
+                <i class="fa-solid fa-thumbs-up ${isLiked ? 'animate-pop' : ''}"></i>
+                <span>Like</span>
+                <span class="opacity-80">(${likeCount})</span>
+              </button>
+
+              <!-- Love Button -->
+              <button
+                onclick="toggleLovePost('${post.id}')"
+                class="px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${isLoved ? 'bg-rose-500/20 text-rose-400 border border-rose-400/40' : 'surface-elevated text-theme-secondary hover:text-theme-primary'}"
+              >
+                <i class="fa-solid fa-heart ${isLoved ? 'animate-pop' : ''}"></i>
+                <span>Love</span>
+                <span class="opacity-80">(${loveCount})</span>
+              </button>
+
+              <!-- Comments Toggle -->
+              <button
+                onclick="toggleCommentsDrawer('${post.id}')"
+                class="px-3 py-1.5 rounded-full text-xs font-bold surface-elevated text-theme-secondary hover:text-theme-primary flex items-center gap-1.5 transition cursor-pointer"
+              >
+                <i class="fa-solid fa-comment-dots"></i>
+                <span>${allComments.length}</span>
+              </button>
+            </div>
+
+            <!-- Add to Production Cart CTA -->
+            <button
+              onclick="addPostToCart('${post.id}')"
+              class="px-3.5 py-1.5 rounded-full accent-badge hover:opacity-90 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer"
+            >
+              <i class="fa-solid fa-cart-plus"></i>
+              <span>Add to Cart</span>
+            </button>
+          </div>
+
+          <!-- Comments Drawer (Always accessible & quick-reply ready) -->
+          <div id="comments-${post.id}" class="px-4 pb-4 pt-2 border-t border-theme bg-[var(--bg-primary)]/40 space-y-2.5">
+            <div class="space-y-2 max-h-40 overflow-y-auto pr-1">
+              ${allComments.map(c => `
+                <div class="text-xs flex items-start gap-2">
+                  <span class="font-bold text-theme-primary shrink-0">${c.author}</span>
+                  <span class="text-[10px] px-1.5 py-0.2 rounded surface-elevated text-theme-muted shrink-0">${c.role || 'Member'}</span>
+                  <p class="text-theme-secondary break-words">${c.text}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <form onsubmit="submitPostComment(event, '${post.id}')" class="flex items-center gap-2 pt-1">
+              <input
+                id="comment-input-${post.id}"
+                type="text"
+                placeholder="Write a review or production comment as ${currentUser.name}..."
+                class="flex-1 px-3.5 py-2 rounded-full surface-elevated text-xs text-theme-primary placeholder:text-theme-muted focus:outline-none focus:ring-1 focus:ring-[var(--accent-primary)]"
+              />
+              <button type="submit" class="px-3.5 py-2 rounded-full accent-bg text-xs font-bold shrink-0">
+                Post
+              </button>
+            </form>
+          </div>
+        </article>
+      `;
+    }
+
+    /* ========================================================================
+       H. POST INTERACTIONS: LIKE, LOVE, 5-STAR HOVER RATING, COMMENTS, THEATER
+       ======================================================================== */
+    function saveInteractions() {
+      localStorage.setItem(STORAGE_KEYS.INTERACTIONS, JSON.stringify(userInteractions));
+    }
+
+    function toggleLikePost(postId) {
+      if (!userInteractions[postId]) userInteractions[postId] = {};
+      userInteractions[postId].liked = !userInteractions[postId].liked;
+      saveInteractions();
+      refreshSingleCard(postId);
+    }
+
+    function toggleLovePost(postId) {
+      if (!userInteractions[postId]) userInteractions[postId] = {};
+      userInteractions[postId].loved = !userInteractions[postId].loved;
+      saveInteractions();
+      refreshSingleCard(postId);
+    }
+
+    function previewStarHover(postId, hoverVal) {
+      document.querySelectorAll(`[data-star-post="${postId}"]`).forEach(btn => {
+        const val = parseInt(btn.getAttribute('data-star-val'), 10);
+        if (val <= hoverVal) {
+          btn.classList.add('text-amber-400');
+          btn.classList.remove('text-theme-muted');
+        } else {
+          btn.classList.remove('text-amber-400');
+          btn.classList.add('text-theme-muted');
+        }
+      });
+    }
+
+    function resetStarHover(postId, savedRating) {
+      const post = allCatalogPosts.find(p => p.id === postId);
+      const target = savedRating || (post ? Math.round(post.ratingAvg) : 5);
+      previewStarHover(postId, target);
+    }
+
+    function ratePost(postId, stars) {
+      if (!userInteractions[postId]) userInteractions[postId] = {};
+      userInteractions[postId].userRating = stars;
+      saveInteractions();
+      refreshSingleCard(postId);
+      showToast(`Rated ${stars} ★ — Score updated!`);
+    }
+
+    function toggleCommentsDrawer(postId) {
+      const el = document.getElementById(`comments-${postId}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function submitPostComment(event, postId) {
+      event.preventDefault();
+      const input = document.getElementById(`comment-input-${postId}`);
+      const text = input.value.trim();
+      if (!text) return;
+
+      if (!userInteractions[postId]) userInteractions[postId] = {};
+      if (!userInteractions[postId].comments) userInteractions[postId].comments = [];
+
+      userInteractions[postId].comments.push({
+        id: `uc-${Date.now()}`,
+        author: currentUser.name,
+        role: currentUser.role,
+        text
+      });
+
+      saveInteractions();
+      refreshSingleCard(postId);
+      showToast('Comment posted to production thread');
+    }
+
+    function refreshSingleCard(postId) {
+      const post = allCatalogPosts.find(p => p.id === postId);
+      const cardEl = document.getElementById(`card-${postId}`);
+      if (post && cardEl) {
+        cardEl.outerHTML = renderSinglePostCard(post);
+      }
+    }
+
+    function openPostTheater(postId) {
+      const post = allCatalogPosts.find(p => p.id === postId);
+      if (post) openTheaterWithData(post);
+    }
+
+    function openTheaterWithData(item) {
+      const modal = document.getElementById('theaterModal');
+      document.getElementById('theaterBadge').textContent = item.category;
+      document.getElementById('theaterTitle').textContent = item.title;
+      document.getElementById('theaterCreator').textContent = `${item.creatorName} • ${item.brand || 'Jaadu Studio'}`;
+      document.getElementById('theaterCaption').textContent = item.caption;
+
+      const mediaSlot = document.getElementById('theaterMediaSlot');
+      if (item.mediaType === 'video' && item.videoUrl) {
+        mediaSlot.innerHTML = `
+          <video src="${item.videoUrl}" poster="${item.imageUrl}" controls autoplay class="w-full max-h-[68vh] bg-black"></video>
+        `;
+      } else {
+        mediaSlot.innerHTML = `
+          <img src="${item.imageUrl}" alt="${item.title}" class="w-full max-h-[68vh] object-contain" />
+        `;
+      }
+
+      document.getElementById('theaterAddCartBtn').onclick = () => {
+        addItemToCart({
+          id: item.id,
+          title: item.title,
+          brand: item.brand || 'Jaadu Production',
+          category: item.category,
+          price: item.price || 2500,
+          thumb: item.imageUrl
+        });
+        closeTheaterModal();
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTheaterModal() {
+      const modal = document.getElementById('theaterModal');
+      document.getElementById('theaterMediaSlot').innerHTML = '';
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /* ========================================================================
+       I. POST CREATION STUDIO (IMAGE AD, VIDEO AD, TEASER, CART UPDATE)
+       ======================================================================== */
+    function openCreatePostModal(defaultCategory = 'Image Ad') {
+      const modal = document.getElementById('createPostModal');
+      document.getElementById('postCategoryInput').value = defaultCategory;
+
+      if (defaultCategory === 'Cart Update') {
+        const cartNames = productionCart.map(c => c.title).slice(0, 2).join(' + ') || 'Curated Couture & Tech Reel';
+        document.getElementById('postTitleInput').value = `Production Cart & Works Update (${productionCart.length} Campaigns)`;
+        document.getElementById('postCaptionInput').value = `Updated my active Jaadu Production Cart & Showcase Works: ${cartNames}. Open for co-production & brand licensing.`;
+      } else {
+        document.getElementById('postTitleInput').value = '';
+        document.getElementById('postCaptionInput').value = '';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCreatePostModal() {
+      const modal = document.getElementById('createPostModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function applySamplePreset(type) {
+      const urlInput = document.getElementById('postMediaUrlInput');
+      const catInput = document.getElementById('postCategoryInput');
+      if (type === 'fashionImg') {
+        catInput.value = 'Teaser Look';
+        urlInput.value = 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85';
+      } else if (type === 'laptopImg') {
+        catInput.value = 'Image Ad';
+        urlInput.value = 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=85';
+      } else if (type === 'videoAd') {
+        catInput.value = 'Video Ad';
+        urlInput.value = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+      }
+    }
+
+    function submitNewPost(event) {
+      event.preventDefault();
+      const category = document.getElementById('postCategoryInput').value;
+      const brand = document.getElementById('postBrandInput').value.trim();
+      const title = document.getElementById('postTitleInput').value.trim();
+      const caption = document.getElementById('postCaptionInput').value.trim();
+      const mediaUrl = document.getElementById('postMediaUrlInput').value.trim();
+      const price = parseInt(document.getElementById('postPriceInput').value, 10) || 2000;
+      const talent = document.getElementById('postTalentInput').value.trim() || currentUser.name;
+
+      const isVideoUrl = /\.(mp4|webm|ogg)(\?.*)?$/i.test(mediaUrl) || category === 'Video Ad' || category === 'Video' || category === 'Brand Video';
+      const coreType = (category === 'Video Ad' || category === 'Brand Video')
+        ? 'Video Ad'
+        : (category === 'Video' ? 'Video' : 'Image Ad');
+
+      const newPost = {
+        id: `custom-${Date.now()}`,
+        serial: allCatalogPosts.length + 1,
+        coreType,
+        category,
+        creatorName: currentUser.name,
+        creatorHandle: currentUser.handle,
+        creatorRole: currentUser.role,
+        creatorAvatar: currentUser.avatar,
+        brand,
+        talent,
+        title,
+        caption,
+        mediaType: isVideoUrl ? 'video' : 'image',
+        imageUrl: isVideoUrl ? VERIFIED_IMAGES[0] : (mediaUrl || VERIFIED_IMAGES[0]),
+        videoUrl: isVideoUrl ? (mediaUrl.endsWith('.mp4') ? mediaUrl : VERIFIED_VIDEOS[0]) : null,
+        price,
+        likes: 1,
+        loves: 1,
+        ratingAvg: 5.0,
+        ratingCount: 1,
+        timestamp: Date.now(),
+        isCustomUserPost: true,
+        comments: [
+          {
+            id: `c-init-${Date.now()}`,
+            author: 'Jaadu Studio Bot',
+            role: 'Producer',
+            text: 'Published live to the Jaadu Showcase & Creator Timeline!'
+          }
+        ]
+      };
+
+      customPosts.unshift(newPost);
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_POSTS, JSON.stringify(customPosts));
+      allCatalogPosts.unshift(newPost);
+
+      updateCatalogStatsUI();
+      syncUserProfileUI();
+      closeCreatePostModal();
+      filterByCategory('ALL');
+      showToast(`Published "${title}" to Newsfeed!`);
+    }
+
+    /* ========================================================================
+       J. ACCOUNT MANAGEMENT, PROFILE SYNC & VIEW SWITCHING
+       ======================================================================== */
+    function openAccountModal() {
+      document.getElementById('accNameInput').value = currentUser.name;
+      document.getElementById('accRoleInput').value = currentUser.role;
+      document.getElementById('accHandleInput').value = currentUser.handle;
+      document.getElementById('accCityInput').value = currentUser.city;
+      document.getElementById('accAvatarInput').value = currentUser.avatar;
+      document.getElementById('accBioInput').value = currentUser.bio;
+
+      const modal = document.getElementById('accountModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAccountModal() {
+      const modal = document.getElementById('accountModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchPresetAccount(key) {
+      currentUser = { ...PRESET_ACCOUNTS[key] };
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
+      syncUserProfileUI();
+      closeAccountModal();
+      applyFeedFilters();
+      showToast(`Switched active account to ${currentUser.name} (${currentUser.role})`);
+    }
+
+    function saveCustomAccount(event) {
+      event.preventDefault();
+      currentUser = {
+        name: document.getElementById('accNameInput').value.trim(),
+        role: document.getElementById('accRoleInput').value,
+        handle: document.getElementById('accHandleInput').value.trim(),
+        city: document.getElementById('accCityInput').value.trim(),
+        avatar: document.getElementById('accAvatarInput').value.trim(),
+        bio: document.getElementById('accBioInput').value.trim()
+      };
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
+      syncUserProfileUI();
+      closeAccountModal();
+      applyFeedFilters();
+      showToast(`Account updated: ${currentUser.name} (${currentUser.role})`);
+    }
+
+    function syncUserProfileUI() {
+      const userUploadCount = 14 + customPosts.length;
+      document.getElementById('headerUserAvatar').src = currentUser.avatar;
+      document.getElementById('headerUserName').textContent = currentUser.name;
+      document.getElementById('headerUserRole').textContent = currentUser.role;
+
+      document.getElementById('sidebarUserAvatar').src = currentUser.avatar;
+      document.getElementById('sidebarUserName').textContent = currentUser.name;
+      document.getElementById('sidebarUserHandle').textContent = `${currentUser.handle} • ${currentUser.city}`;
+      document.getElementById('sidebarUserBio').textContent = currentUser.bio;
+      document.getElementById('sidebarRolePill').textContent = currentUser.role;
+      document.getElementById('sidebarPostCount').textContent = userUploadCount;
+      document.getElementById('navMyUploadsBadge').textContent = userUploadCount;
+
+      document.getElementById('composerUserAvatar').src = currentUser.avatar;
+
+      // Timeline header fields
+      document.getElementById('timelineAvatar').src = currentUser.avatar;
+      document.getElementById('timelineName').textContent = currentUser.name;
+      document.getElementById('timelineRoleBadge').textContent = currentUser.role;
+      document.getElementById('timelineHandle').textContent = `${currentUser.handle} • ${currentUser.city}`;
+      document.getElementById('timelineBio').textContent = currentUser.bio;
+      document.getElementById('timelinePostsStat').textContent = userUploadCount;
+    }
+
+    function switchMainView(view) {
+      currentView = view;
+      const heroSec = document.getElementById('heroSliderSection');
+      const profileSec = document.getElementById('profileTimelineView');
+      const navFeed = document.getElementById('nav-feed');
+      const navProfile = document.getElementById('nav-profile');
+
+      if (view === 'profile') {
+        heroSec.classList.add('hidden');
+        profileSec.classList.remove('hidden');
+        navProfile.classList.add('accent-bg');
+        navProfile.classList.remove('text-theme-secondary');
+        navFeed.classList.remove('accent-bg');
+        navFeed.classList.add('text-theme-secondary');
+      } else {
+        heroSec.classList.remove('hidden');
+        profileSec.classList.add('hidden');
+        navFeed.classList.add('accent-bg');
+        navFeed.classList.remove('text-theme-secondary');
+        navProfile.classList.remove('accent-bg');
+        navProfile.classList.add('text-theme-secondary');
+      }
+
+      visibleLimit = 12;
+      applyFeedFilters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ========================================================================
+       K. PRODUCTION CART & SHOWCASE WORKS SYSTEM
+       ======================================================================== */
+    function saveCart() {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(productionCart));
+      renderCartUI();
+    }
+
+    function addPostToCart(postId) {
+      const post = allCatalogPosts.find(p => p.id === postId);
+      if (!post) return;
+      addItemToCart({
+        id: post.id,
+        title: post.title,
+        brand: post.brand,
+        category: post.category,
+        price: post.price,
+        thumb: post.imageUrl
+      });
+    }
+
+    function addItemToCart(item) {
+      if (productionCart.some(c => c.id === item.id)) {
+        showToast('Already in your Production Cart!');
+        return;
+      }
+      productionCart.unshift(item);
+      saveCart();
+      showToast(`Added "${item.brand}" to Production Cart`);
+    }
+
+    function removeFromCart(itemId) {
+      productionCart = productionCart.filter(c => c.id !== itemId);
+      saveCart();
+    }
+
+    function toggleCartDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      const isHidden = drawer.classList.contains('hidden');
+      if (isHidden) {
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+      } else {
+        drawer.classList.add('hidden');
+        drawer.classList.remove('flex');
+      }
+    }
+
+    function renderCartUI() {
+      const count = productionCart.length;
+      const total = productionCart.reduce((sum, item) => sum + (item.price || 0), 0);
+
+      document.getElementById('cartBadgeCount').textContent = count;
+      document.getElementById('sidebarCartCount').textContent = `${count} Items`;
+      document.getElementById('cartTotalAmount').textContent = `$${total.toLocaleString()}`;
+
+      // Right sidebar compact preview
+      const previewEl = document.getElementById('sidebarCartPreview');
+      if (count === 0) {
+        previewEl.innerHTML = `<div class="text-xs text-theme-muted py-2 text-center">Cart is empty. Add ads from feed!</div>`;
+      } else {
+        previewEl.innerHTML = productionCart.slice(0, 3).map(item => `
+          <div class="flex items-center gap-2.5 p-2 rounded-xl surface-elevated">
+            <img src="${item.thumb}" alt="" class="w-9 h-9 rounded-lg object-cover shrink-0" />
+            <div class="min-w-0 flex-1">
+              <div class="text-[11px] font-bold truncate">${item.title}</div>
+              <div class="text-[10px] accent-text font-semibold">$${item.price.toLocaleString()}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Full slide-over drawer list
+      const drawerList = document.getElementById('cartDrawerItems');
+      if (count === 0) {
+        drawerList.innerHTML = `<div class="text-center text-xs text-theme-secondary py-12">Your Production Cart is currently empty.</div>`;
+      } else {
+        drawerList.innerHTML = productionCart.map(item => `
+          <div class="surface-card rounded-2xl p-3 flex items-center gap-3">
+            <img src="${item.thumb}" alt="" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+            <div class="min-w-0 flex-1">
+              <span class="text-[10px] font-bold uppercase accent-text">${item.category}</span>
+              <h4 class="text-xs font-bold line-clamp-2">${item.title}</h4>
+              <div class="text-xs font-extrabold mt-1">$${item.price.toLocaleString()}</div>
+            </div>
+            <button onclick="removeFromCart('${item.id}')" class="p-2 text-theme-muted hover:text-rose-400">
+              <i class="fa-solid fa-trash-can text-xs"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function publishCartUpdateToFeed() {
+      const drawer = document.getElementById('cartDrawer');
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+      openCreatePostModal('Cart Update');
+    }
+
+    /* ========================================================================
+       L. TOAST NOTIFICATIONS & SEARCH LISTENERS
+       ======================================================================== */
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-2.5 rounded-full accent-bg text-xs font-bold shadow-xl flex items-center gap-2 animate-pop';
+      toast.innerHTML = `<i class="fa-solid fa-sparkles"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.remove();
+      }, 3000);
+    }
+
+    // Search input bindings
+    document.getElementById('globalSearchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      document.getElementById('mobileSearchInput').value = searchQuery;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !searchQuery);
+      applyFeedFilters();
+    });
+
+    document.getElementById('mobileSearchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      document.getElementById('globalSearchInput').value = searchQuery;
+      applyFeedFilters();
+    });
+
+    /* ========================================================================
+       M. BOOTSTRAP APPLICATION ON LOAD
+       ======================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || 'dark';
+      setTheme(savedTheme);
+      syncUserProfileUI();
+      initHeroSlider();
+      buildFullCatalog();
+      renderCartUI();
+      applyFeedFilters();
+    });
+  </script>
+</body>
+</html>
